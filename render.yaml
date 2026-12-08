@@ -2,6 +2,7 @@
 databases:
   - name: taskflow-db
     plan: free
+    region: oregon
     databaseName: taskflow
     user: taskflow
 
@@ -10,7 +11,7 @@ services:
     name: web-labs-api
     runtime: node
     plan: free
-    region: frankfurt
+    region: oregon
     buildCommand: npm ci && npx prisma generate
     # на free-плані немає Pre-Deploy Command, тому міграції й тестові дані — перед стартом
     startCommand: npx prisma migrate deploy && node prisma/seed.js && node src/server.js

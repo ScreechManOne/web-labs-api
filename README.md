@@ -77,7 +77,7 @@ npm test
 Обмеження: не більше 30 подій за 10 с на одне з'єднання.
 
 ## Деплой
-Render (Web Service): build `npm ci && npx prisma generate`, start `node src/server.js`, pre-deploy `npx prisma migrate deploy`. Детально — у `reports/lab3-report.md`.
+Розгорнуто на Render за Blueprint `render.yaml` (PostgreSQL + Web Service): **https://taskflow-api-tu3a.onrender.com** (Swagger — `/api-docs`, стан — `/health`). Клієнт: https://web-labs-client.vercel.app. Безкоштовний сервіс засинає без запитів, перший запит може тривати до хвилини. Детально — у `reports/lab3-report.md`.
 
 ## Звіти
 - `reports/lab1-report.md`

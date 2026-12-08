@@ -1,4 +1,4 @@
-// Тестові дані: node --env-file=.env prisma/seed.js
+// Тестові дані: node --env-file=.env prisma/seed.js (повторний запуск нічого не дублює)
 import { prisma } from '../src/db.js';
 import { hashPassword } from '../src/utils/password.js';
 
@@ -13,6 +13,11 @@ const timur = await prisma.user.upsert({
   update: {},
   create: { email: 'timur@taskflow.local', name: 'Тимур Подзюбанчук', passwordHash: password, age: 19, phone: '+380501112233' },
 });
+if (await prisma.project.count()) {
+  console.log('Seed: дані вже є, пропускаю');
+  await prisma.$disconnect();
+  process.exit(0);
+}
 const project = await prisma.project.create({
   data: {
     name: 'Курсова робота SpilnoDoc',
